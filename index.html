@@ -6,214 +6,103 @@
 <title>Lucas Toñanez</title>
 <meta name="description" content="Lucas Toñanez — undergraduate AI researcher at UCF's Institute for Artificial Intelligence working on video understanding, temporal grounding and vision-language models.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday-academic: calm, precise, a researcher's portfolio
-   IDEA a figure plate from a video-understanding paper: a timeline of frames with a grounded window
-   PICTURE hero SVG: film-strip timeline, query bracket landing on a window, event ticks, corrector nudging a boundary
-   COLOUR white / ink #10131a, carmine #c1121f for grounded result, prussian #0b4f8a for structure; night #0f1217
-   TYPE Literata display + Inter text
-   LAYOUT laptop: name and intro across the top, figure full width beneath; phone: name, figure, links */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#555b66,#9aa1ad);--line:light-dark(#e3e5ea,#252a33);--panel:light-dark(#f6f7f9,#161a21);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2f0);--chip:light-dark(#eef2f7,#1c222c)}
+/* Classic academic homepage layout:
+   one 820px column, name + bio + slash-separated links beside a portrait, then a research list
+   where every entry has a 160px visual on the left and title / authors / venue / links / summary on the right.
+   Colours: white page, near-black text, link blue #1772d0, highlight rows #fffbe0; dark mode keeps the same structure. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1a1a,#e6e6e6);--mute:light-dark(#555,#a3a8b0);--link:light-dark(#1772d0,#6cb4ff);--hi:light-dark(#fffbe0,#1f2129);--line:light-dark(#e6e6e6,#2a2d33);--thumb:light-dark(#f3f5f8,#1b1e24);--red:light-dark(#c1121f,#ff6b73)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--blue);text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
-nav .me{font-family:Literata,serif;font-weight:700;font-size:18px;color:var(--ink);margin-right:auto}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{color:var(--mute);font-size:15px}
-nav .links a:hover{color:var(--ink)}
-.hero{padding:clamp(36px,6vw,72px) 0 28px}
-.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
-.lede{font-size:clamp(17px,2vw,19px);max-width:62ch;margin:16px 0 0;color:var(--ink)}
-.role{color:var(--mute);margin-top:10px;font-size:16px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px}
-.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:hover{text-decoration:none;border-color:var(--ink)}
-.plate{margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 8px}
-.fig{position:relative;height:clamp(230px,30vw,320px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.cap{font-size:14px;color:var(--mute);margin:6px 0 0}
-.cap b{color:var(--ink);font-weight:600}
-section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(30px,4vw,40px);margin-bottom:8px}
-.sub{color:var(--mute);max-width:64ch;margin:0 0 28px}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.card h3{font-size:21px;margin:4px 0 8px}
-.when{font-size:14px;color:var(--mute)}
-.card dl{margin:12px 0 0;display:grid;gap:10px}
-.card dt{font-size:13px;font-weight:600;color:var(--blue)}
-.card dd{margin:0;font-size:15px}
-.res-num{color:var(--red);font-weight:600}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tags span{background:var(--chip);border-radius:6px;padding:3px 9px;font-size:13px;color:var(--ink)}
-.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px}
-.pub h3{font-size:24px;margin:6px 0 10px}
-.venue{font-size:14px;font-weight:600;color:var(--red)}
-.authors{font-size:15px;color:var(--mute)}
-.authors b{color:var(--ink)}
-.stat{text-align:right;font-family:Literata,serif}
-.stat strong{display:block;font-size:40px;line-height:1}
-.stat span{font-size:13px;color:var(--mute);font-family:Inter,sans-serif}
-.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.p{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.p h3{font-size:18px}
-.p p{margin:0;font-size:15px;color:var(--mute);flex:1}
-.p .meta{font-size:13px;color:var(--ink);font-weight:500}
-.tl{display:grid;gap:0}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .d{font-size:14px;color:var(--mute);white-space:nowrap}
-.row h3{font-size:18px}
-.row .org{color:var(--blue);font-size:15px;margin:2px 0 4px}
-.row p{margin:0;font-size:15px}
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.kit div{border-left:3px solid var(--blue);padding:4px 0 4px 14px}
-.kit h3{font-size:16px;font-family:Inter,sans-serif;letter-spacing:0;font-weight:600}
-.kit p{margin:4px 0 0;font-size:15px;color:var(--mute)}
-.contact{background:#0b4f8a;color:#fff;border-top:0}
-.contact h2{color:#fff}
-.contact p{color:#e6eef8;max-width:60ch}
-.contact .btn{border-color:rgba(255,255,255,.5);color:#fff}
-.contact .btn.main{background:#fff;color:#0b4f8a;border-color:#fff}
-footer{padding:22px 0;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr)}.stat{text-align:left}.row{grid-template-columns:minmax(0,1fr);gap:4px}nav .links{gap:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.pulse{opacity:.3}
-@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.5}}
-@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 3.2s ease-in-out infinite}}
+.top p a,.sum a{text-decoration:underline;text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+main{max-width:820px;margin:0 auto;padding:clamp(24px,5vw,48px) 16px 40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:32px;align-items:center}
+h1{font-size:clamp(32px,5vw,40px);font-weight:400;text-align:center;margin:0 0 14px;letter-spacing:-.01em}
+.top p{margin:0 0 12px}
+.links{text-align:center;margin-top:14px}
+.links a{white-space:nowrap}
+.sep{color:var(--mute);margin:0 6px}
+.portrait{width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:50% 30%;display:block;box-shadow:0 0 0 6px var(--thumb)}
+.top>a{display:block}
+h2{font-size:22px;font-weight:700;margin:40px 0 6px}
+.lead{margin:0 0 18px}
+.item{display:grid;grid-template-columns:160px minmax(0,1fr);gap:22px;padding:18px 14px;border-radius:8px}
+.item.hi{background:var(--hi)}
+.thumb{width:160px;height:120px;border-radius:6px;background:var(--thumb);overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.t{font-weight:700;font-size:17px}
+.au{margin-top:4px}
+.au b{font-weight:700}
+.ve{font-style:italic;margin-top:4px}
+.ve b{font-style:normal;color:var(--red)}
+.rl{margin-top:4px}
+.sum{margin:8px 0 0}
+.num{font-weight:700}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.exp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;margin:0}
+.exp dt{color:var(--mute);white-space:nowrap}
+.exp dd{margin:0 0 10px}
+footer{max-width:820px;margin:0 auto;padding:16px 16px 40px;text-align:right;font-size:14px;color:var(--mute)}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top>a{order:-1;justify-self:center}.portrait{width:150px;height:150px}.item{grid-template-columns:minmax(0,1fr);padding:16px 0}.item.hi{padding:16px 12px}.thumb{width:100%;height:auto;aspect-ratio:16/7}.exp{grid-template-columns:minmax(0,1fr)}.exp dd{margin-bottom:14px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="me" href="#top">Lucas Toñanez</a><div class="links"><a href="#research">Research</a><a href="#publication">Publication</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="resume.html">Resume</a></div></div></nav>
-
-<header class="wrap hero" id="top">
-<h1>Lucas Toñanez</h1>
-<p class="role">Undergraduate AI Researcher, UCF Institute for Artificial Intelligence · B.S. Computer Science, May 2027</p>
-<p class="lede">I work on video understanding with vision-language models: finding <em>when</em> things happen in long videos, building pipelines that label and correct video automatically, and evaluating models honestly enough to know where they fail.</p>
-<div class="cta">
-<a class="btn main" href="#research">See my research</a>
-<a class="btn" href="https://arxiv.org/abs/2606.15320">CoMET paper</a>
-<a class="btn" href="https://github.com/LucasTonanez">GitHub</a>
-<a class="btn" href="https://scholar.google.com/citations?user=_m8GsgUAAAAJ&hl=en">Scholar</a>
-<a class="btn" href="https://www.linkedin.com/in/lucastonanez/">LinkedIn</a>
-</div>
-<div class="plate">
-<div class="fig" id="fig" role="img" aria-label="Diagram of a video timeline: a text query is grounded to one time window, event moments are marked as ticks, and a corrector moves a boundary to match frame evidence."></div>
-<p class="cap"><b>What I work on, in one picture.</b> A long video as a row of frames. A text query is grounded to the window where it happens (CoMET), short events are spotted as single moments (Dota 2), and a Corrector nudges a boundary only when frames back it up (self-evolving annotation).</p>
-</div>
-</header>
-
-<section id="research"><div class="wrap">
-<h2>Research</h2>
-<p class="sub">Four projects at UCF IAI. For each: what the project is, what I did, and what we found.</p>
-<div class="res" id="res"></div>
-</div></section>
-
-<section id="publication"><div class="wrap">
-<h2>Publication</h2>
-<p class="sub">Peer-reviewed work.</p>
-<div class="pub">
+<main>
+<div class="top">
 <div>
-<div class="venue">NeurIPS 2026 · Poster</div>
-<h3>Conditional Multi-Event Temporal Grounding in Long-Form Video</h3>
-<p class="authors">Yuanhao Zou, Arthad Kulkarni, <b>Lucas Toñanez</b>, Lincoln Spencer, Guangyu Sun, Tianxingjian Ding, Andong Deng, Yi Li, Shuangjun Liu, Yuan Li, Dashan Gao, Ning Bi, Taotao Jing, Shuai Zhang, Chen Chen</p>
-<p style="margin:10px 0 14px">Introduces CoMET-Bench and CoMET-Agent for finding every event in a long video that matches a query with temporal and spatial conditions.</p>
-<div class="cta" style="margin-top:0"><a class="btn" href="https://arxiv.org/abs/2606.15320">arXiv</a><a class="btn" href="https://doi.org/10.48550/arXiv.2606.15320">DOI</a></div>
+<h1>Lucas Toñanez</h1>
+<p>I'm an undergraduate researcher at the <a href="https://ai.ucf.edu/">UCF Institute for Artificial Intelligence</a>, finishing a B.S. in Computer Science at the University of Central Florida (May 2027). I work with <a href="https://www.crcv.ucf.edu/chenchen/">Chen Chen</a>'s group on video understanding with vision-language models, mostly with Yuanhao Zou.</p>
+<p>I'm interested in how models find <em>when</em> things happen in long videos, how they can label and correct video data on their own, and how to evaluate them honestly enough to know where they fail. I plan to start graduate school in Fall 2027.</p>
+<div class="links"><a href="resume.html">CV</a><span class="sep">/</span><a href="https://scholar.google.com/citations?user=_m8GsgUAAAAJ&hl=en">Scholar</a><span class="sep">/</span><a href="https://github.com/LucasTonanez">GitHub</a><span class="sep">/</span><a href="https://www.linkedin.com/in/lucastonanez/">LinkedIn</a><span class="sep">/</span><a href="https://orcid.org/0009-0004-3356-423X">ORCID</a><span class="sep">/</span><a href="https://huggingface.co/LucasTonanez">Hugging Face</a></div>
 </div>
-<div class="stat"><strong>2,789</strong><span>queries over 600 videos</span><br><br><strong>33.8</strong><span>min average video length</span></div>
+<a href="headshot.jpg"><img class="portrait" src="headshot.jpg" alt="Photo of Lucas Toñanez" width="190" height="190"></a>
 </div>
-</div></section>
 
-<section id="projects"><div class="wrap">
+<h2>Research</h2>
+<p class="lead">My work is on video understanding, temporal grounding and multimodal evaluation, with some time on real-robot vision-language-action policies. Highlighted work is published.</p>
+<div id="res"></div>
+
 <h2>Projects</h2>
-<p class="sub">Machine learning, computer vision and full-stack work outside the lab.</p>
-<div class="proj" id="proj"></div>
-</div></section>
+<ul class="plist" id="proj"></ul>
 
-<section id="experience"><div class="wrap">
 <h2>Experience</h2>
-<p class="sub">Research and engineering roles.</p>
-<div class="tl" id="tl"></div>
-</div></section>
-
-<section><div class="wrap">
-<h2>Toolkit</h2>
-<p class="sub">What I use day to day.</p>
-<div class="kit" id="kit"></div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-<h2>Let's talk</h2>
-<p>I'm interested in video understanding, multimodal AI, computer vision and embodied AI. I'm open to Summer 2027 internships and 2027 new-grad roles, and I plan to start graduate school in Fall 2027.</p>
-<div class="cta"><a class="btn main" href="https://www.linkedin.com/in/lucastonanez/">Message me on LinkedIn</a><a class="btn" href="resume.html">Resume</a><a class="btn" href="https://github.com/LucasTonanez">GitHub</a><a class="btn" href="https://orcid.org/0009-0004-3356-423X">ORCID</a><a class="btn" href="https://huggingface.co/LucasTonanez">Hugging Face</a></div>
-</div></section>
-<footer><div class="wrap">© 2026 Lucas Toñanez · Orlando, Florida</div></footer>
+<dl class="exp" id="exp"></dl>
+</main>
+<footer>© 2026 Lucas Toñanez</footer>
 
 <script>
 {
+const svgFrames=(sel,ticks,nudge)=>{let s='';for(let i=0;i<8;i++){const x=6+i*18.5;s+=`<rect x="${x}" y="40" width="16" height="40" rx="2" fill="hsl(${205+i*7} 30% ${48+(i%3)*8}%)" opacity=".6"/>`}
+if(sel)s+=`<rect x="${6+sel[0]*18.5-2}" y="34" width="${(sel[1]-sel[0])*18.5+2}" height="52" rx="4" fill="#c1121f" fill-opacity=".22" stroke="#c1121f" stroke-width="2"/>`;
+(ticks||[]).forEach(k=>{const x=6+k*18.5;s+=`<line x1="${x}" x2="${x}" y1="86" y2="102" stroke="#1772d0" stroke-width="3"/><circle cx="${x}" cy="102" r="3" fill="#1772d0"/>`});
+if(nudge)s+=`<line x1="${6+nudge*18.5}" x2="${6+nudge*18.5}" y1="30" y2="90" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M${6+nudge*18.5} 22 l-12 0 m0 0 l5 -4 m-5 4 l5 4" stroke="currentColor" stroke-width="1.5" fill="none"/>`;
+return `<svg viewBox="0 0 160 120" aria-hidden="true" style="color:var(--ink)">${s}</svg>`};
+const robot=`<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="20" y="96" width="120" height="8" rx="2" fill="#8a94a3"/><rect x="40" y="84" width="26" height="12" rx="3" fill="#0b4f8a"/><path d="M53 84 L70 50 L108 40" stroke="#1772d0" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="70" cy="50" r="6" fill="#0b4f8a"/><path d="M108 40 l10 10 M108 40 l12 -2" stroke="#1772d0" stroke-width="4" stroke-linecap="round"/><rect x="112" y="80" width="16" height="16" rx="2" fill="#c1121f" opacity=".8"/></svg>`;
 const R=[
-{t:"CoMET: long-video temporal grounding",w:"With Yuanhao Zou · NeurIPS 2026",what:"Given a long video and a description of something that happens, possibly several events with conditions, the system finds the exact time window. It narrows down candidate moments, then pinpoints and refines the start and end.",did:"Contributed to adaptive query planning and integrated the end-to-end pipeline. Ran and documented the baselines (Qwen, VideoMind, DoraemonGPT), built evaluation infrastructure with checkpoint and resume, and a 600+ video query-generation and data workflow.",res:"In one profiled run, query-window clipping cut scene-detection candidates from <span class='res-num'>307 to 91</span>.",tags:["Qwen VLMs","DINOv2","Gemini","FFmpeg","OpenCV","Python"]},
-{t:"Self-evolving video annotation",w:"With Yuanhao Zou · Sep 2026 – present",what:"One vision-language model labels what happens in a video and when; a second model checks those labels and fixes mistakes, so the dataset improves itself without people redoing everything.",did:"Built a pinned Qwen3-VL-8B Annotator/Corrector pipeline with a Qwen2.5-VL baseline, frozen-draft evaluation, hash-verified inputs and 100+ contract tests. Designed a frame-cited evidence rule for the temporal Corrector.",res:"In a small four-call pilot, the Corrector <span class='res-num'>avoided the baseline's harmful edit</span> but made no corrective edits yet; that is the current focus.",tags:["Qwen3-VL-8B","Qwen2.5-VL","Evaluation","Reproducibility"]},
-{t:"Few-shot esports event spotting",w:"With James · Oct 2026 – present",what:"Finds the exact moment a specific event happens in Dota 2 gameplay video, such as an ability being used, after seeing only a few examples.",did:"Built the benchmark with replay-log-aligned labels and match-disjoint holdouts, frozen CLIP and R3D-18 features with temporal context, background rejection, and a tested ±0.5 / ±1 s event-mAP evaluator.",res:"On four unused matches, a background penalty raised Mars event mAP (±1 s) from <span class='res-num'>0.247 to 0.293</span>. False alarms (~7/min) and transfer to other abilities remain open problems.",tags:["CLIP","R3D-18","Few-shot","Event mAP"]},
-{t:"Vision-language-action robotics",w:"Jun 2026 – present",what:"Robots that take in camera images plus an instruction and decide what to do, then improve from feedback on what worked.",did:"Worked with OpenPI π0.5 and LeRobot on a real Piper robot arm: recording policy rollouts, supporting deployment, and collecting success and failure feedback. Mapped the retrain-and-redeploy loop.",res:"Found that <span class='res-num'>labeling feedback at scale</span> is the main constraint before the full loop is worth building.",tags:["OpenPI π0.5","LeRobot","ROS2","Real robot"]}];
-document.getElementById('res').innerHTML=R.map(r=>`<article class="card"><div class="when">${r.w}</div><h3>${r.t}</h3><dl><dt>What it is</dt><dd>${r.what}</dd><dt>What I did</dt><dd>${r.did}</dd><dt>Result</dt><dd>${r.res}</dd></dl><div class="tags">${r.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
-
+{hi:1,th:svgFrames([2,6]),t:"Conditional Multi-Event Temporal Grounding in Long-Form Video",u:"https://arxiv.org/abs/2606.15320",au:"Yuanhao Zou, Arthad Kulkarni, <b>Lucas Toñanez</b>, Lincoln Spencer, Guangyu Sun, Tianxingjian Ding, Andong Deng, Yi Li, Shuangjun Liu, Yuan Li, Dashan Gao, Ning Bi, Taotao Jing, Shuai Zhang, Chen Chen",ve:"NeurIPS 2026 <b>(Poster)</b>",l:[["arXiv","https://arxiv.org/abs/2606.15320"],["DOI","https://doi.org/10.48550/arXiv.2606.15320"]],sum:"CoMET-Bench and CoMET-Agent find every event in a long video (2,789 queries, 600 videos averaging 33.8 minutes) that matches a query with temporal and spatial conditions. I contributed to adaptive query planning, integrated the end-to-end pipeline, ran the Qwen, VideoMind and DoraemonGPT baselines, and built the evaluation infrastructure. In one profiled run, query-window clipping cut scene-detection candidates from <span class='num'>307 to 91</span>."},
+{th:svgFrames([2,6],null,7),t:"Self-Evolving Video Annotation",au:"With Yuanhao Zou, UCF IAI",ve:"In progress, 2026",l:[],sum:"One vision-language model labels what happens in a video and when; a second checks and fixes those labels. I built a pinned Qwen3-VL-8B Annotator/Corrector pipeline with a Qwen2.5-VL baseline, frozen-draft evaluation and 100+ contract tests, and designed a rule that the Corrector must cite frame evidence before moving a boundary. In a small four-call pilot it avoided the baseline's harmful edit but made no corrective edits yet; that's the current focus."},
+{th:svgFrames(null,[1,4,6.5]),t:"Few-Shot Esports Event Spotting",au:"With James, UCF IAI",ve:"In progress, 2026",l:[],sum:"Finding the exact moment an event happens in Dota 2 gameplay video from only a few examples, using frozen CLIP and R3D-18 features, replay-log-aligned labels, background rejection and a tested ±0.5 / ±1 s event-mAP evaluator on match-disjoint holdouts. On four unused matches, a background penalty raised Mars event mAP (±1 s) from <span class='num'>0.247 to 0.293</span>; false alarms (~7/min) and transfer to other abilities remain open."},
+{th:robot,t:"Vision-Language-Action Robotics",au:"UCF IAI",ve:"2026",l:[],sum:"Worked with OpenPI π0.5 and LeRobot on a real Piper robot arm: recording policy rollouts, supporting deployment and collecting success and failure feedback. Mapped the retrain-and-redeploy loop and found that labeling feedback at scale is the main constraint."}];
+document.getElementById('res').innerHTML=R.map(r=>`<div class="item${r.hi?' hi':''}"><div class="thumb">${r.th}</div><div><div class="t">${r.u?`<a href="${r.u}">${r.t}</a>`:r.t}</div><div class="au">${r.au}</div><div class="ve">${r.ve}</div>${r.l.length?`<div class="rl">${r.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('<span class="sep">/</span>')}</div>`:''}<p class="sum">${r.sum}</p></div></div>`).join('');
 const P=[
-["Gas price movement classification","MLP, 1D CNN, LSTM and Transformer on 142,818 leakage-safe French station–fuel sequences; Transformer reached 0.666 validation macro-F1 vs 0.635 for logistic regression.","PyTorch · Time series",null],
-["Mindful AI backend","Authenticated Supabase Edge Functions for AI-generated responses, idempotent persistence behind PostgreSQL row-level security, migrations and integration tests.","Supabase · PostgreSQL · TypeScript","https://github.com/Mindful-AI-SD/Mindful-AI"],
-["Gulf Coast gasoline price forecasting","FRED gasoline and WTI crude data with lag and rolling features under a chronological holdout; the persistence baseline won on held-out MAE, and the project reports that.","Forecasting · scikit-learn","https://github.com/LucasTonanez/gas-price-predictor"],
-["PCA + CRC face recognition","Face recognition on LFW using PCA via SVD and a Collaborative Representation Classifier, with validation tuning and held-out evaluation.","Computer vision · Python","https://github.com/LucasTonanez/pca-crc-face-recognition"],
-["SVM face classification","Linear and RBF SVMs on LFW with standardized preprocessing, validation tuning and optional PCA.","ML · scikit-learn","https://github.com/LucasTonanez/svm-face-classification"],
-["MNIST: FCNN vs CNN","Fully connected vs convolutional networks for digit classification, with normalization, augmentation and performance analysis.","Deep learning · PyTorch","https://github.com/LucasTonanez/mnist-fcnn-vs-cnn"],
-["MERN video game store","Full-stack store with authentication, protected routes, REST APIs and MongoDB models, deployed with PM2 and Nginx.","React · Node.js · MongoDB","https://github.com/LucasTonanez/MERN-Video-Game-Store"]];
-document.getElementById('proj').innerHTML=P.map(([t,d,m,u])=>`<article class="p"><h3>${u?`<a href="${u}">${t}</a>`:t}</h3><p>${d}</p><div class="meta">${m}</div></article>`).join('');
-
-const E=[
-["Dec 2025 – present","Undergraduate Researcher","UCF Institute for Artificial Intelligence","Video understanding and temporal grounding (CoMET, self-evolving annotation), few-shot event spotting, and VLA robotics."],
-["Mar 2026 – present","Student Assistant, Federal Work-Study","UCF Institute for Artificial Intelligence","Project coordination, meeting preparation and documentation for research and education initiatives."],
-["Sep 2024 – Dec 2025","Software Engineering Intern, AI & Automation","Tecalemit Inc. · Remote","Built internal tools and REST API integrations; prototyped AI-assisted customer-service and sales workflows with OpenAI APIs, structured product context and email handoffs."],
-["Aug 2022 – present","Student Developer","University of Central Florida","Responsive web tools in Agile student teams, hackathons and AI club projects."],
-["Expected May 2027","B.S. Computer Science","University of Central Florida","Focus areas: artificial intelligence, machine learning, data structures and algorithms."]];
-document.getElementById('tl').innerHTML=E.map(([d,t,o,x])=>`<div class="row"><div class="d">${d}</div><div><h3>${t}</h3><div class="org">${o}</div><p>${x}</p></div></div>`).join('');
-
-const K=[["Languages","Python · Java · JavaScript · TypeScript · SQL"],["AI / ML","PyTorch · scikit-learn · Hugging Face · Qwen3-VL · CLIP · DINOv2"],["Video / vision","OpenCV · FFmpeg · temporal grounding · multimodal evaluation"],["Robotics / systems","OpenPI · LeRobot · ROS2 · Linux · CUDA · Git"],["Web / APIs","React · Node.js · Express · MongoDB · Supabase · PostgreSQL · FastAPI"]];
-document.getElementById('kit').innerHTML=K.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
-
-const box=document.getElementById('fig');
-const draw=()=>{
-const W=box.clientWidth,H=box.clientHeight,small=W<560,mid=W<900;
-const L=8,Rr=W-8,y0=H*0.34,fh=Math.min(H*0.28,70),n=small?10:18,fw=(Rr-L)/n;
-let s='';
-for(let i=0;i<n;i++){const x=L+i*fw;const hue=200+((i*37)%60);s+=`<rect x="${x+2}" y="${y0}" width="${fw-4}" height="${fh}" rx="4" fill="hsl(${hue} 30% ${45+((i*13)%20)}%)" opacity=".55"/><rect x="${x+2}" y="${y0}" width="${fw-4}" height="${fh*0.35}" rx="4" fill="var(--bg)" opacity=".18"/>`}
-s+=`<line x1="${L}" x2="${Rr}" y1="${y0+fh+16}" y2="${y0+fh+16}" stroke="var(--mute)" stroke-width="1"/>`;
-const a=L+fw*(small?3:6),b=L+fw*(small?6:11);
-s+=`<rect class="pulse" x="${a}" y="${y0-6}" width="${b-a}" height="${fh+12}" rx="6" fill="var(--red)"/>`;
-s+=`<rect x="${a}" y="${y0-6}" width="${b-a}" height="${fh+12}" rx="6" fill="none" stroke="var(--red)" stroke-width="2.5"/>`;
-s+=`<path d="M${a} ${y0-14} v-12 h${b-a} v12" fill="none" stroke="var(--red)" stroke-width="2"/>`;
-s+=`<text x="${(a+b)/2}" y="${y0-34}" text-anchor="middle" font-weight="600">${small?'"when does the door open?"':'Query: "when does the person open the door?"'}</text>`;
-const ev=small?[1.5,8.4]:[2.5,14.3,16.6];
-ev.forEach(k=>{const x=L+fw*k;s+=`<line x1="${x}" x2="${x}" y1="${y0+fh+6}" y2="${y0+fh+28}" stroke="var(--blue)" stroke-width="3"/><circle cx="${x}" cy="${y0+fh+28}" r="4" fill="var(--blue)"/>`});
-s+=`<text x="${L+fw*ev[0]}" y="${y0+fh+48}" text-anchor="${small?'start':'middle'}">event spotted</text>`;
-const nb=b+fw*0.6;
-s+=`<line x1="${nb}" x2="${nb}" y1="${y0-6}" y2="${y0+fh+6}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/>`;
-s+=`<path d="M${nb} ${y0+fh/2} L${b+5} ${y0+fh/2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>`;
-if(!small)s+=`<text x="${Rr}" y="${y0+fh+48}" text-anchor="end">${mid?'Corrector: frame-backed edit':'Corrector moves boundary only with frame evidence'}</text>`;
-s+=`<text x="${L}" y="${H-6}" fill="var(--mute)">0:00</text><text x="${Rr}" y="${H-6}" text-anchor="end">${small?'33 min':'33.8 min (average CoMET video)'}</text>`;
-box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--ink)"/></marker></defs>${s}</svg>`;
-};
-const ro=new ResizeObserver(draw);ro.observe(box);
+["Gas price movement classification",null,"MLP, 1D CNN, LSTM and Transformer on 142,818 leakage-safe French station–fuel sequences; the Transformer reached 0.666 validation macro-F1 vs 0.635 for logistic regression."],
+["Mindful AI backend","https://github.com/Mindful-AI-SD/Mindful-AI","Authenticated Supabase Edge Functions for AI-generated responses with idempotent persistence behind PostgreSQL row-level security, migrations and integration tests."],
+["Gulf Coast gasoline price forecasting","https://github.com/LucasTonanez/gas-price-predictor","FRED gasoline and WTI crude data under a chronological holdout; the persistence baseline won on held-out MAE, and the project reports that."],
+["PCA + CRC face recognition","https://github.com/LucasTonanez/pca-crc-face-recognition","Face recognition on LFW with PCA via SVD and a Collaborative Representation Classifier."],
+["SVM face classification","https://github.com/LucasTonanez/svm-face-classification","Linear and RBF SVMs on LFW with validation tuning and optional PCA."],
+["MNIST: FCNN vs CNN","https://github.com/LucasTonanez/mnist-fcnn-vs-cnn","Fully connected vs convolutional networks with augmentation and performance analysis."],
+["MERN video game store","https://github.com/LucasTonanez/MERN-Video-Game-Store","Full-stack store with authentication, protected routes and REST APIs, deployed with PM2 and Nginx."]];
+document.getElementById('proj').innerHTML=P.map(([t,u,d])=>`<li><b>${u?`<a href="${u}">${t}</a>`:t}</b> — ${d}</li>`).join('');
+const E=[["Dec 2025 – present","<b>Undergraduate Researcher</b>, UCF Institute for Artificial Intelligence"],["Mar 2026 – present","<b>Student Assistant, Federal Work-Study</b>, UCF Institute for Artificial Intelligence"],["Sep 2024 – Dec 2025","<b>Software Engineering Intern, AI & Automation</b>, Tecalemit Inc. (remote)"],["Aug 2022 – present","<b>Student Developer</b>, University of Central Florida"]];
+document.getElementById('exp').innerHTML=E.map(([d,x])=>`<dt>${d}</dt><dd>${x}</dd>`).join('');
 }
 </script>
 </body>
