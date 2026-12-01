@@ -146,6 +146,7 @@ if(els.length){d.classList.add('js');els.forEach(e=>e.classList.add('reveal'));
 const show=e=>e.classList.add('in'),all=()=>els.forEach(show);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 els.forEach(e=>io.observe(e));
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;els.forEach(e=>{if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight)show(e)})})},{passive:true});
 addEventListener('hashchange',all);addEventListener('beforeprint',all);
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',all));
 if(location.hash)all();}}}catch(err){d.classList.remove('js')}}
